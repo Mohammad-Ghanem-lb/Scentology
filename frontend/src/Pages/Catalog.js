@@ -3,8 +3,9 @@ import axios from "axios";
 import PerfumeItem from "../Components/PerfumeItem";
 import { useCart } from "../Context/CartContext";
 
-const API_URL =
-  process.env.REACT_APP_API_URL || "http://localhost:5000/products";
+const API_BASE_URL = (
+  process.env.REACT_APP_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 function Catalog({ isAdmin = false, onEdit, onDelete, onAddToCart }) {
   const { addToCart } = useCart();
@@ -17,7 +18,7 @@ function Catalog({ isAdmin = false, onEdit, onDelete, onAddToCart }) {
     const loadPerfumes = async () => {
       try {
         setError("");
-        const res = await axios.get(API_URL);
+        const res = await axios.get(`${API_BASE_URL}/products`);
         setPerfumes(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         setError(err.response?.data?.error || "Failed to load catalog.");
