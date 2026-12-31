@@ -36,7 +36,7 @@ app.post("/auth/login", async (req, res, next) => {
     const u = rows[0], hash = u?.password_hash || u?.password || "";
     const ok = u && (hash.startsWith("$2") ? await bcrypt.compare(String(password), hash) : String(password) === String(hash));
     if (!ok) return res.status(401).json({ error: "Invalid credentials." });
-    const id = u.users_id ?? u.id, r = u.role || "customer";
+    const id = u.users_id ?? u.id, r = u.role || "user";
     res.json({ token: jwt.sign({ sub: id, email: u.email, role: r }, SECRET, { expiresIn: "24h" }), user: { id, email: u.email, role: r } });
   } catch (e) { next(e); }
 });
@@ -53,11 +53,11 @@ app.post("/auth/register", async (req, res, next) => {
 
     const hash = await bcrypt.hash(String(password), 10);
     const [r] = await pool.query(
-      "INSERT INTO users (full_name, email, password_hash, role) VALUES (?, ?, ?, 'customer')",
+      "INSERT INTO users (full_name, email, password_hash, role) VALUES (?, ?, ?, 'user')",
       [full_name.trim(), cleanEmail, hash]
     );
-    const token = jwt.sign({ sub: r.insertId, email: cleanEmail, role: "customer" }, SECRET, { expiresIn: "24h" });
-    res.status(201).json({ token, user: { id: r.insertId, email: cleanEmail, role: "customer" } });
+    const token = jwt.sign({ sub: r.insertId, email: cleanEmail, role: "user" }, SECRET, { expiresIn: "24h" });
+    res.status(201).json({ token, user: { id: r.insertId, email: cleanEmail, role: "user" } });
   } catch (e) { next(e); }
 });
 
