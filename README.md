@@ -56,3 +56,11 @@ Place UI and database captures under docs/screenshots/ and update as needed:
 - **Screenshot 3:** ![Screenshot 3](Screenshot%202026-12-31%20185058.png)
 - **Screenshot 4:** ![Screenshot 4](Screenshot%202026-12-31%20185112.png)
 - **Screenshot 5:** ![Screenshot 5](Screenshot%202026-12-31%20185128.png)
+
+
+## Links & Deployment
+
+- **GitHub Repository:** https://github.com/Mohammad-Ghanem-lb/Scentology
+- **Frontend (GitHub Pages):** https://mohammad-ghanem-lb.github.io/Scentology/
+- **Backend API (Railway):** https://backend-production-a4262af4.up.railway.app
+- **Database (Railway MySQL):** Hosted on Railway (`mysql-volume`, internal/private connection — credentials omitted for security)
