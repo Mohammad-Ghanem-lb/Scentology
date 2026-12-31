@@ -1,0 +1,49 @@
+.sc-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(75vh, 90vh, 920px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem 1rem;
+  overflow: hidden;
+}
+
+.sc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.sc-hero-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 700px);
+  background-color: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.sc-hero-title {
+  font-size: clamp(2.1rem, 6vw, 3.75rem);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.sc-hero-subtitle {
+  font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+@media (max-width: 576px) {
+  .sc-hero {
+    min-height: 78vh;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .sc-hero-card {
+    border-radius: 0.75rem;
+  }
+}
